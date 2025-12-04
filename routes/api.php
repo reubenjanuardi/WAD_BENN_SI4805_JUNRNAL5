@@ -44,6 +44,7 @@ Route::middleware('auth:sanctum')->group(function () {
      * ============7================
      * vhs API routes
      */
+    Route::apiResource('vhs', VhsController::class);
 
     /**
      * ============8================
