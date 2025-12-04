@@ -14,7 +14,10 @@ use App\Http\Controllers\AuthController;
 /**
  * =============1================
  * unprotected routes for user registration and login
- */
+ */ 
+Route::post('/register', [AuthController::class, 'register']);
+
+
 
 
 
@@ -33,6 +36,7 @@ Route::middleware('auth:sanctum')->group(function () {
      * ============5================
      * dvd API routes
      */
+    Route::apiResource('dvd', dvdController::class);
 
     /**
      * 
