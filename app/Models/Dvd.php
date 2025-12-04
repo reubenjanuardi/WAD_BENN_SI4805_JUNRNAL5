@@ -15,6 +15,12 @@ class Dvd extends Model
      */
     protected $table = 'dvds';
     protected $fillable = [
+        'title',
+        'author',
+        'published_year',
+        'is_avaiable',
+        'created_at',
+        'update_at',
 
     ];
 }

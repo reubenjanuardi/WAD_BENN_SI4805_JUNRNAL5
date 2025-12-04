@@ -18,12 +18,17 @@ class AuthController extends Controller
          * Validate incoming registration data
          */
         $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users|mxx:255',
+            'password' => 'required|string|min:8'
             // the request body are name, email and password
 
         ]);
 
         if ($validator->fails()) {
             return response()->json([
+                'message' => 'Validation failed',
+                'errors' => $validator->errors()
                 // message=>
                 // errors=>
 
@@ -35,11 +40,13 @@ class AuthController extends Controller
          * Create new user and generate API token
          */
         $user = User::create([
-1
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password)
         ]);
 
         // $token = ....
-
+        $token = $user->createToken('auth_token')->plainTextToken;
         /**
          * =========3===========
          * Return success response with user data and token
@@ -47,6 +54,8 @@ class AuthController extends Controller
         return response()->json([
             'message' => 'Registration successful',
             'data' => [
+                'user' => $user,
+                'token' => $token
                 // 'user' => ....,
                 // 'token' => ....
             ]
@@ -71,6 +80,8 @@ class AuthController extends Controller
          */
         // $user = ....
         // $token = ....
+        $user = User::where('email', $request->email)->firstOrFail();
+        $token = $user->createToken('auth_token')->plainTextToken;
 
         /**
          * =========6===========
@@ -79,6 +90,8 @@ class AuthController extends Controller
         return response()->json([
             'message' => 'Login successful',
             'data' => [
+                'user' => $user,
+                'token' => $token
                 // 'user' => ....,
                 // 'token' => ....
             ]
@@ -91,6 +104,7 @@ class AuthController extends Controller
          * =========7===========
          * Revoke the token that was used to authenticate the current request
          */
+        $request->user()->currentAccessToken()->delete();
 
 
         /**
