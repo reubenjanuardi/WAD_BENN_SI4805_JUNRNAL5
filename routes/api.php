@@ -15,14 +15,17 @@ use App\Http\Controllers\AuthController;
  * =============1================
  * unprotected routes for user registration and login
  */
-
-
-
-Route::middleware('auth:sanctum')->group(function () {
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
     /**
      * ============2================
      * user logout route
      */
+    Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/user', function (Request $request) {
+        return $request->user();
+    });
 
     /**
      * ============4================
@@ -39,6 +42,7 @@ Route::middleware('auth:sanctum')->group(function () {
      * ============6================
      * cassette API routes
      */
+    Route::apiResource ('cassette', CassetteController::class);
 
     /**
      * ============7================
